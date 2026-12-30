@@ -23,7 +23,7 @@ addEventListener('click',e=>{if(reduce||e.target.closest('a,button,figure,.films
 // progress + parallax + nav
 const bar=$('#progress span'),flame=$('#flame'),bg=$('.hero-bg'),links=$$('#nav ol a');
 addEventListener('scroll',()=>{const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-innerHeight);bar.style.width=p*100+'%';flame.style.left=`calc(${p*100}% - 5px)`;
- if(!reduce)bg.style.transform=`scale(1.1) translateY(${h.scrollTop*.3}px)`;
+ if(!reduce&&bg)bg.style.transform=`scale(1.1) translateY(${h.scrollTop*.3}px)`;
  let cur;$$('section').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)cur=s.id});links.forEach(a=>a.classList.toggle('on',a.hash==='#'+cur))},{passive:true});
 // reveal + counters
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');$$('[data-count]',e.target).forEach(c=>{const n=+c.dataset.count,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1400);c.textContent=Math.round(n*(1-Math.pow(1-k,3))).toLocaleString();if(k<1)requestAnimationFrame(f)})(t0)});io.unobserve(e.target)}),{threshold:.15});
