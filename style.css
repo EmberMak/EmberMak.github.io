@@ -296,3 +296,31 @@ a{color:inherit}
  #snd{font-size:0;width:30px;height:30px;padding:0;bottom:10px;right:10px;opacity:.8;overflow:hidden}
  #snd::after{content:"♪";font-size:14px}
 }
+
+/* Homepage SG Redline trailer */
+.flagship .fs-wrap.fs-wrap-video{max-width:1320px;grid-template-columns:.82fr 1.18fr;gap:clamp(24px,3vw,44px);align-items:center}
+.flagship .fs-poster.fs-video{min-height:0;aspect-ratio:auto;background:#090a10;border:1px solid rgba(255,255,255,.2);border-radius:16px;box-shadow:0 30px 80px -22px #000,0 0 60px -24px rgba(255,59,31,.55)}
+.flagship .fs-video video{position:static;display:block;width:100%;height:auto;aspect-ratio:848/478;object-fit:cover;background:#090a10}
+.fs-video-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px 12px 18px;background:#10131d;border-top:1px solid rgba(255,255,255,.1)}
+.fs-video-bar>span{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.04em;color:#b9c1d3}
+#trailer-sound{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border:0;border-radius:8px;background:var(--accent);color:#fff;font:700 13px Inter,sans-serif;cursor:pointer;white-space:nowrap;transition:background .18s,transform .18s}
+#trailer-sound:hover{background:#e52d14;transform:translateY(-1px)}
+#trailer-sound:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#trailer-sound .snd-on{display:none}
+#trailer-sound[aria-pressed="true"]{background:#272c3c}
+#trailer-sound[aria-pressed="true"] .snd-on{display:inline}
+#trailer-sound[aria-pressed="true"] .snd-off{display:none}
+@media(min-width:881px){
+ .flagship .fs-wrap-video h2{font-size:clamp(48px,5.3vw,76px)}
+ .flagship .fs-wrap-video .fs-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .flagship .fs-wrap-video .fs-stats span{display:flex;align-items:baseline;gap:6px}
+}
+@media(max-width:880px){
+ .flagship .fs-wrap.fs-wrap-video{grid-template-columns:1fr}
+ .flagship .fs-poster.fs-video{order:-1;max-width:none;width:100%}
+}
+@media(max-width:600px){
+ .fs-video-bar{padding:10px}
+ .fs-video-bar>span{display:none}
+ #trailer-sound{width:100%}
+}
