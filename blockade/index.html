@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BLOCKADE · Procedural 3D Squad Shooter | Kei Cheong Mai</title>
-<meta name="description" content="BLOCKADE: a procedural 3D first-person squad shooter built in Godot 4.7.2 by Mai Kei Cheong — 35 Skirmish maps, LAN multiplayer &amp; Search and Destroy, destructible worlds, authentic Seitei iaidō finishers, and the playable Special Thanks story office.">
+<title>BLOCKADE · Procedural 3D Squad Shooter | Ember Studios · Mai Kei Cheong</title>
+<meta name="description" content="BLOCKADE v1.15.1 by Ember Studios (Mai Kei Cheong): a streamlined procedural 3D first-person squad shooter built in Godot 4.7.2 — Skirmish (35 maps), LAN Co-op &amp; Search and Destroy, Special Thanks office, PS5 DualSense auto-detection &amp; haptics, and optimized Legendary &amp; Mythic skins.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -22,10 +22,10 @@ nav .links a:hover{color:var(--ink)}
 .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,68,43,.14);border:1px solid rgba(255,68,43,.45);color:#ff907f;font:700 11px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}
 h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(44px,7.5vw,82px);font-weight:700;letter-spacing:-.02em;line-height:1}
 h1 span{color:var(--accent)}
-.sub{font-size:clamp(17px,2.2vw,21px);color:var(--dim);max-width:760px;margin:16px 0 26px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:760px;margin:24px 0 28px}
+.sub{font-size:clamp(17px,2.2vw,21px);color:var(--dim);max-width:780px;margin:16px 0 26px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:820px;margin:24px 0 28px}
 .stat{padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
-.stat b{display:block;font-family:"Space Grotesk",sans-serif;font-size:26px;color:var(--ink)}
+.stat b{display:block;font-family:"Space Grotesk",sans-serif;font-size:22px;color:var(--ink)}
 .stat span{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
 .cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font:600 14px Inter;text-decoration:none;border:1px solid var(--line);transition:transform .2s,border-color .2s}
@@ -42,6 +42,10 @@ h2{font-family:"Space Grotesk",sans-serif;font-size:clamp(26px,3.6vw,38px);margi
 .card{padding:22px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
 .card h3{font-family:"Space Grotesk",sans-serif;font-size:18px;margin-bottom:8px;color:var(--ink)}
 .card p{font-size:14px;color:var(--dim)}
+.pad-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.pad-key{padding:14px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.pad-key b{display:block;font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--cyan);margin-bottom:4px}
+.pad-key span{font-size:13px;color:var(--dim)}
 .milestones{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
 .ms{padding:20px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
 .ms .ver{font:700 12px "JetBrains Mono",monospace;color:var(--amber);margin-bottom:6px;display:block}
@@ -51,12 +55,13 @@ h2{font-family:"Space Grotesk",sans-serif;font-size:clamp(26px,3.6vw,38px);margi
 footer{text-align:center;padding:44px 6vw 60px;color:var(--dim);font-size:13.5px;border-top:1px solid var(--line)}
 footer a{margin:0 10px;color:var(--cyan);text-decoration:none}
 footer a:hover{text-decoration:underline}
-@media(max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}.grid,.milestones{grid-template-columns:1fr}nav .links a:not(:last-child){display:none}}
+@media(max-width:860px){.stats,.pad-grid{grid-template-columns:repeat(2,1fr)}.grid,.milestones{grid-template-columns:1fr}nav .links a:not(:last-child){display:none}}
 </style></head><body>
 <nav>
-  <a class="home" href="../">← Kei Cheong Mai</a>
+  <a class="home" href="../">← Ember Studios</a>
   <div class="links">
     <a href="#features">Systems</a>
+    <a href="#controls">PS5 DualSense</a>
     <a href="#evolution">Build Evolution</a>
     <a href="#downloads">Builds</a>
   </div>
@@ -64,17 +69,18 @@ footer a:hover{text-decoration:underline}
 
 <header class="hero">
   <div class="hero-in">
-    <div class="badge">Godot 4.7.2 · 100% Procedural 3D FPS · v1.12 – v1.15</div>
+    <div class="badge">Ember Studios · Godot 4.7.2 · v1.15.1 · PS5 DualSense</div>
     <h1>BLOCK<span>ADE</span></h1>
-    <p class="sub">A procedural 3D first-person squad shooter with Call of Duty handling, destructible physics, 35 Skirmish maps, LAN multiplayer &amp; Search and Destroy, the playable <strong>Special Thanks</strong> story office, and zero monetisation — every weapon skin and operator is free to equip.</p>
+    <p class="sub">A streamlined, 100% procedural 3D first-person squad shooter focused purely on its best modes — <strong>Skirmish</strong> (35 maps), <strong>LAN Co-op &amp; Versus</strong>, and the playable <strong>Special Thanks</strong> office — now optimised for <strong>PS5 DualSense</strong> (PC &amp; mobile) with haptics, cached Mythic/Legendary skins, and pooled combat FX.</p>
     <div class="stats">
-      <div class="stat"><b>Special Thanks</b><span>Playable Story</span></div>
-      <div class="stat"><b>35</b><span>Skirmish Maps</span></div>
-      <div class="stat"><b>186</b><span>Guns + Skins</span></div>
-      <div class="stat"><b>0$</b><span>All Skins Free</span></div>
+      <div class="stat"><b>3 Modes</b><span>Skirmish · Co-op · Special</span></div>
+      <div class="stat"><b>35 Maps</b><span>Battlefields &amp; Cities</span></div>
+      <div class="stat"><b>PS5 DualSense</b><span>Auto-Detect + Haptics</span></div>
+      <div class="stat"><b>186 Guns</b><span>All Skins Free</span></div>
     </div>
     <div class="cta">
-      <span class="soon-pill">Public Android &amp; Windows Downloads — Coming Soon</span>
+      <span class="soon-pill">v1.15.1 Android APK &amp; Windows 64-bit — Ready for Review</span>
+      <a class="btn ghost" href="#controls">PS5 Controller Layout</a>
       <a class="btn ghost" href="#evolution">Engineering History</a>
       <a class="btn ghost" href="../#history">Full Portfolio Timeline</a>
     </div>
@@ -83,45 +89,61 @@ footer a:hover{text-decoration:underline}
 
 <section id="features">
   <div class="kicker">Core Systems</div>
-  <h2>Built from code, built to break</h2>
-  <p class="lead">Every mesh, texture, and sound effect in BLOCKADE is generated procedurally so a multi-era 3D shooter stays lean enough to ship on both Windows and Android.</p>
+  <h2>Streamlined modes, optimised from the ground up</h2>
+  <p class="lead">Every mesh, texture, and sound effect in BLOCKADE is generated procedurally so a fast 3D shooter stays lean and responsive on both Windows and Android.</p>
   <div class="grid">
-    <div class="card"><h3>Special Thanks (Playable Story)</h3><p><strong>Special Thanks</strong> is the playable story section — an interactive office mission featuring a virtual workstation (Miscord, Minkin, Mxplorer), an iaidō Shodan display, and a wooden development booth teasing Kage no Chikai 3.</p></div>
+    <div class="card"><h3>Skirmish, Co-op &amp; Special Thanks</h3><p>Stripped of story-campaign bloat to focus on instant action: 35 Skirmish maps (including 15 OpenStreetMap cities), same-Wi-Fi LAN Co-op &amp; Search and Destroy, and the playable <strong>Special Thanks</strong> office (virtual workstation, iaidō Shodan display, and KnC3 booth).</p></div>
+    <div class="card"><h3>Optimised Mythic &amp; Legendary Skins</h3><p>All 186 guns and Japanese Legend samurai operators are free to equip, now backed by baked <code>ArrayMesh</code> skin &amp; armour caching (over 100× faster weapon skin swaps and 5× faster samurai armour builds) with zero preview or mid-match stutter.</p></div>
+    <div class="card"><h3>Pooled Combat FX &amp; AI Budgets</h3><p>Cached tracer materials, array-driven bullet trails, pooled dynamic muzzle/impact lights (tuned for PC and mobile), and distance-tiered bot AI &amp; animation culling keep firefights locked and smooth.</p></div>
     <div class="card"><h3>Destructible World &amp; City Maps</h3><p>Materials break with rigid-body physics across 20 battlefields and 15 real-world city maps built from OpenStreetMap data, including Kuala Lumpur, Taipei, Hong Kong, Macau, Tokyo, and Yokohama.</p></div>
-    <div class="card"><h3>LAN Multiplayer &amp; Search &amp; Destroy</h3><p>Same-Wi-Fi co-op vs bots, PvP, and CODM-rules Search and Destroy — with host-authoritative damage, synced PvP executions, bomb defusal, and spectating.</p></div>
-    <div class="card"><h3>186 Guns &amp; Elemental Finishers</h3><p>Legendary and Mythic skins on all 186 guns with custom optics, merged PBR metal add-ons, and 8 forged elemental finishers — all freely equippable with no microtransactions.</p></div>
+    <div class="card"><h3>LAN Co-op &amp; Search &amp; Destroy</h3><p>Same-Wi-Fi Co-op TDM, Domination, and CODM-rules Search and Destroy — plus Versus splits — with host-authoritative damage, synced PvP executions, bomb defusal, and spectating.</p></div>
     <div class="card"><h3>Authentic Japanese Blades</h3><p>Traditional Japanese melee weapons (iaitō, naginata, kusarigama) with feudal koshirae styling. The iaitō performs all 12 ZNKR Seitei iaidō kata with chiburi, nōtō, and haptics.</p></div>
-    <div class="card"><h3>Bodycam Optics &amp; 100% Procedural</h3><p>Every mesh, painted 128-px block texture, and sound effect is generated procedurally in Godot 4.7.2, paired with optional Bodycam-style lens optics and learnable per-weapon recoil.</p></div>
   </div>
 </section>
 
-<section id="evolution" class="alt"><div class="in">
-  <div class="kicker">Oct – Dec 2026 · Engineering Milestones</div>
-  <h2>How BLOCKADE scaled from 1944 to v1.15</h2>
-  <p class="lead">Across 146+ commits in the 1.13 sprint alone, BLOCKADE became my proving ground for 3D procedural rendering, networked combat sync, and mobile performance.</p>
-  <div class="milestones">
-    <div class="ms"><span class="ver">BLOCKADE 1944 → v1.11</span><h3>Procedural 3D Foundation</h3><p>Started as BLOCKADE 1944 in Godot 4.7.2, adding destructible physics, vehicles, skins (1.8.0), real-world city Skirmish maps, and Call of Duty–style gun handling.</p></div>
-    <div class="ms"><span class="ver">v1.12.0 – v1.12.2 · Oct 2026</span><h3>LAN Multiplayer &amp; City Maps</h3><p>Added same-Wi-Fi LAN rooms and expanded real-world city maps built from OpenStreetMap data, including Kuala Lumpur (KLCC / Petronas Towers) and Taipei (Taipei 101).</p></div>
-    <div class="ms"><span class="ver">v1.13.0 – v1.13.7 · Oct–Nov 2026</span><h3>Special Thanks Story, Pooling &amp; Net Sync</h3><p>Added the playable <strong>Special Thanks</strong> story office (with the KnC3 booth), Search &amp; Destroy, 12 Seitei iaidō kata, samurai skins, elemental finishers, and MultiMesh FX pooling — cutting benchmark frame time from 74.04 ms to 60.08 ms and draw calls from 675 to 311. v1.13.7 locked host-authoritative damage and synced executions.</p></div>
-    <div class="ms"><span class="ver">v1.14 – v1.15.0 · Dec 2026</span><h3>Continued Source Evolution</h3><p>Ongoing direct source iterations through December 2026 while carrying 3D networking and performance lessons forward into SG Redline.</p></div>
+<section id="controls" class="alt"><div class="in">
+  <div class="kicker">PC &amp; Mobile Controller Support</div>
+  <h2>PS5 DualSense Auto-Detection &amp; Haptics</h2>
+  <p class="lead">Plug in via USB (<code>054c:0ce6</code>) or pair over Bluetooth (<code>054c:0df2</code>) on PC or phone. BLOCKADE auto-detects DualSense, switches HUD prompts to crisp PlayStation glyphs, auto-hides virtual touch controls on mobile, and drives tuned vibration for gunfire, reloads, damage, explosions, and executions.</p>
+  <div class="pad-grid">
+    <div class="pad-key"><b>L2 / R2</b><span>Aim Down Sight / Fire</span></div>
+    <div class="pad-key"><b>L-Stick / L3</b><span>Move / Sprint &amp; Tac Sprint</span></div>
+    <div class="pad-key"><b>R-Stick / R3</b><span>Look (Deadzone Curve) / Melee</span></div>
+    <div class="pad-key"><b>✕ / ○</b><span>Jump / Crouch, Slide &amp; Prone</span></div>
+    <div class="pad-key"><b>□ / △</b><span>Reload &amp; Interact / Swap Weapon</span></div>
+    <div class="pad-key"><b>L1 / R1</b><span>Tactical / Lethal Equipment</span></div>
+    <div class="pad-key"><b>D-Pad</b><span>Field Upgrade · Build · Killstreaks</span></div>
+    <div class="pad-key"><b>OPTIONS / TOUCHPAD</b><span>Pause Menu / Scoreboard</span></div>
   </div>
 </div></section>
 
-<section id="downloads">
+<section id="evolution">
+  <div class="kicker">Oct – Dec 2026 · Engineering Milestones</div>
+  <h2>How BLOCKADE scaled from 1944 to v1.15.1</h2>
+  <p class="lead">Across 146+ commits in the 1.13 sprint and the v1.15.1 optimisation pass, BLOCKADE became my proving ground for 3D procedural rendering, networked combat sync, and cross-platform controller feel.</p>
+  <div class="milestones">
+    <div class="ms"><span class="ver">BLOCKADE 1944 → v1.11</span><h3>Procedural 3D Foundation</h3><p>Started as BLOCKADE 1944 in Godot 4.7.2, adding destructible physics, vehicles, skins (1.8.0), real-world city Skirmish maps, and Call of Duty–style gun handling.</p></div>
+    <div class="ms"><span class="ver">v1.12.0 – v1.12.2 · Oct 2026</span><h3>LAN Multiplayer &amp; City Maps</h3><p>Added same-Wi-Fi LAN rooms and expanded real-world city maps built from OpenStreetMap data, including Kuala Lumpur (KLCC / Petronas Towers) and Taipei (Taipei 101).</p></div>
+    <div class="ms"><span class="ver">v1.13.0 – v1.13.7 · Oct–Nov 2026</span><h3>Special Thanks, Pooling &amp; Net Sync</h3><p>Added the playable <strong>Special Thanks</strong> office (with the KnC3 booth), Search &amp; Destroy, 12 Seitei iaidō kata, samurai skins, elemental finishers, and MultiMesh FX pooling — cutting benchmark frame time from 74.04 ms to 60.08 ms and draw calls from 675 to 311.</p></div>
+    <div class="ms"><span class="ver">v1.15.1 · Dec 2026</span><h3>Streamlined Modes, PS5 DualSense &amp; Skin Caching</h3><p>Removed Story mode so only Skirmish, Co-op/Multiplayer, and Special Thanks remain; added PS5 DualSense auto-detection, PlayStation HUD glyphs, touch auto-hide, and combat haptics; cached SkinDeco &amp; SamuraiArmour baked meshes and pooled FX tracers &amp; dynamic lights.</p></div>
+  </div>
+</section>
+
+<section id="downloads" class="alt"><div class="in">
   <div class="kicker">Access &amp; Rights</div>
   <h2>Free to Play, Zero Monetisation</h2>
-  <p class="lead">BLOCKADE is built purely for fun — no ads, no paywalls, and no paid skins. Public Windows 64-bit and Android APK download links are being prepared for release here.</p>
+  <p class="lead">BLOCKADE is built purely for fun — no ads, no paywalls, and no paid skins. v1.15.1 Windows 64-bit and Android APK builds are prepared for final review before public download links go live.</p>
   <div class="cta">
     <a class="btn ghost" href="mailto:maikeicheong@gmail.com?subject=BLOCKADE%20Build%20Request">Request Test Build</a>
     <a class="btn ghost" href="../sg-redline/">Play SG Redline Now →</a>
   </div>
   <div class="copy-box"><strong>© 2026 Mai Kei Cheong. All rights reserved.</strong> BLOCKADE is free to play for personal enjoyment, and may not be copied, modified, or redistributed without written permission from the owner.</div>
-</section>
+</div></section>
 
 <footer>
-  <div>© 2026 Mai Kei Cheong (EmberMak). All rights reserved.</div>
+  <div>© 2026 Mai Kei Cheong. All rights reserved.</div>
   <div style="margin-top:10px">
-    <a href="../">Portfolio</a>
+    <a href="../">Ember Studios</a>
     <a href="../sg-redline/">SG Redline</a>
     <a href="../kage-no-chikai-3/">Kage no Chikai 3</a>
     <a href="../kage-no-chikai-2/">Kage no Chikai 2</a>
