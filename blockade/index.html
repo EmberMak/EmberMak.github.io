@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLOCKADE · Procedural 3D Squad Shooter | Kei Cheong Mai</title>
+<meta name="description" content="BLOCKADE: a procedural 3D first-person squad shooter built in Godot 4.7.2 by Mai Kei Cheong — 6 campaigns, 97 missions (1942–2046), 35 Skirmish maps, LAN co-op &amp; Search and Destroy, destructible worlds, and authentic Seitei iaidō finishers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06080d;--surf:#0c1018;--card:#121722;--line:rgba(255,255,255,.1);--ink:#f2f5fb;--dim:#9aa4b8;--accent:#ff442b;--amber:#ffb454;--cyan:#38d9ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--ink)}
+body{font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.68;overflow-x:hidden}
+a{color:inherit}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 6vw;background:rgba(6,8,13,.84);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .home{font:700 14px "Space Grotesk",sans-serif;text-decoration:none;color:var(--amber);letter-spacing:.05em}
+nav .links{display:flex;gap:22px;align-items:center}
+nav .links a{font:500 13px Inter;text-decoration:none;color:var(--dim);transition:color .2s}
+nav .links a:hover{color:var(--ink)}
+.hero{position:relative;padding:124px 6vw 78px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse 65% 55% at 20% 20%,rgba(255,68,43,.16),transparent 65%),radial-gradient(ellipse 55% 45% at 85% 75%,rgba(56,217,255,.1),transparent 65%),var(--bg)}
+.hero-in{max-width:1120px;margin:0 auto}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:rgba(255,68,43,.14);border:1px solid rgba(255,68,43,.45);color:#ff907f;font:700 11px/1 "JetBrains Mono",monospace;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}
+h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(44px,7.5vw,82px);font-weight:700;letter-spacing:-.02em;line-height:1}
+h1 span{color:var(--accent)}
+.sub{font-size:clamp(17px,2.2vw,21px);color:var(--dim);max-width:760px;margin:16px 0 26px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:760px;margin:24px 0 28px}
+.stat{padding:16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.stat b{display:block;font-family:"Space Grotesk",sans-serif;font-size:26px;color:var(--ink)}
+.stat span{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font:600 14px Inter;text-decoration:none;border:1px solid var(--line);transition:transform .2s,border-color .2s}
+.btn.ghost{background:rgba(255,255,255,.04)}
+.btn.ghost:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.soon-pill{display:inline-flex;align-items:center;padding:10px 18px;border-radius:999px;border:1px dashed rgba(255,180,84,.45);background:rgba(255,180,84,.08);color:var(--amber);font:600 13px Inter}
+section{padding:78px 6vw;max-width:1120px;margin:0 auto}
+.alt{max-width:none;background:var(--surf);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.alt>.in{max-width:1120px;margin:0 auto}
+.kicker{font:700 12px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);margin-bottom:8px}
+h2{font-family:"Space Grotesk",sans-serif;font-size:clamp(26px,3.6vw,38px);margin-bottom:14px}
+.lead{color:var(--dim);max-width:760px;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{padding:22px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.card h3{font-family:"Space Grotesk",sans-serif;font-size:18px;margin-bottom:8px;color:var(--ink)}
+.card p{font-size:14px;color:var(--dim)}
+.milestones{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.ms{padding:20px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.ms .ver{font:700 12px "JetBrains Mono",monospace;color:var(--amber);margin-bottom:6px;display:block}
+.ms h3{font-size:16px;margin-bottom:6px}
+.ms p{font-size:13.5px;color:var(--dim)}
+.copy-box{margin-top:26px;padding:16px 20px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:13px;color:var(--dim)}
+footer{text-align:center;padding:44px 6vw 60px;color:var(--dim);font-size:13.5px;border-top:1px solid var(--line)}
+footer a{margin:0 10px;color:var(--cyan);text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}.grid,.milestones{grid-template-columns:1fr}nav .links a:not(:last-child){display:none}}
+</style></head><body>
+<nav>
+  <a class="home" href="../">← Kei Cheong Mai</a>
+  <div class="links">
+    <a href="#features">Systems</a>
+    <a href="#evolution">Build Evolution</a>
+    <a href="#downloads">Builds</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="badge">Godot 4.7.2 · 100% Procedural 3D FPS · v1.12 – v1.15</div>
+    <h1>BLOCK<span>ADE</span></h1>
+    <p class="sub">A procedural 3D first-person squad shooter with Call of Duty handling, destructible physics, six original story campaigns across 97 missions (1942–2046), LAN co-op &amp; Search and Destroy, and zero monetisation — every weapon skin and operator is free to equip.</p>
+    <div class="stats">
+      <div class="stat"><b>6 / 97</b><span>Campaigns / Missions</span></div>
+      <div class="stat"><b>35</b><span>Skirmish Maps</span></div>
+      <div class="stat"><b>186</b><span>Guns + Skins</span></div>
+      <div class="stat"><b>0$</b><span>All Skins Free</span></div>
+    </div>
+    <div class="cta">
+      <span class="soon-pill">Public Android &amp; Windows Downloads — Coming Soon</span>
+      <a class="btn ghost" href="#evolution">Engineering History</a>
+      <a class="btn ghost" href="../#history">Full Portfolio Timeline</a>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="kicker">Core Systems</div>
+  <h2>Built from code, built to break</h2>
+  <p class="lead">Every mesh, texture, and sound effect in BLOCKADE is generated procedurally so a multi-era 3D shooter stays lean enough to ship on both Windows and Android.</p>
+  <div class="grid">
+    <div class="card"><h3>6 Campaigns, 97 Missions</h3><p>Started as BLOCKADE 1944 (30 WWII missions) and expanded across six eras: Ghost Section, RAVENS, BLACKTHORN, NEON PROTOCOL, THE GREAT HEIST, and AFTERIMAGE (2046).</p></div>
+    <div class="card"><h3>Destructible World &amp; City Maps</h3><p>Materials break with rigid-body physics across 20 battlefields and 15 real-world city maps built from OpenStreetMap data, including Kuala Lumpur, Taipei, Hong Kong, Macau, Tokyo, and Yokohama.</p></div>
+    <div class="card"><h3>LAN Co-op, PvP &amp; Search &amp; Destroy</h3><p>Same-Wi-Fi co-op story, co-op vs bots, PvP, and CODM-rules Search and Destroy — with host-authoritative damage, synced objectives/cutscenes, bomb defusal, and spectating.</p></div>
+    <div class="card"><h3>186 Guns &amp; Elemental Finishers</h3><p>Legendary and Mythic skins on all 186 guns with custom optics, merged PBR metal add-ons, and 8 forged elemental finishers — all freely equippable with no microtransactions.</p></div>
+    <div class="card"><h3>Authentic Japanese Blades</h3><p>Traditional Japanese melee weapons (iaitō, naginata, kusarigama) with feudal koshirae styling. The iaitō performs all 12 ZNKR Seitei iaidō kata with chiburi, nōtō, and haptics.</p></div>
+    <div class="card"><h3>Special Thanks Office &amp; KnC3 Booth</h3><p>A playable office mission with a virtual workstation (Miscord, Minkin, Mxplorer), an iaidō Shodan display, and a dedicated wooden booth that teased Kage no Chikai 3.</p></div>
+  </div>
+</section>
+
+<section id="evolution" class="alt"><div class="in">
+  <div class="kicker">Oct – Dec 2026 · Engineering Milestones</div>
+  <h2>How BLOCKADE scaled from 1944 to v1.15</h2>
+  <p class="lead">Across 146+ commits in the 1.13 sprint alone, BLOCKADE became my proving ground for 3D procedural rendering, networked combat sync, and mobile performance.</p>
+  <div class="milestones">
+    <div class="ms"><span class="ver">BLOCKADE 1944 → v1.11</span><h3>Campaign &amp; Heist Expansion</h3><p>Grew from a 30-mission WWII shooter into vehicles and skins (1.8.0), The Great Heist (1.10.0), and a rebuilt NEON PROTOCOL with mission planning and quiet solo approaches (1.11.0).</p></div>
+    <div class="ms"><span class="ver">v1.12.0 – v1.12.2 · Oct 2026</span><h3>LAN Co-op &amp; Map Relocations</h3><p>Added same-Wi-Fi LAN rooms and relocated six story missions onto new real-world Kuala Lumpur (KLCC / Petronas Towers) and Taipei (Taipei 101) city maps with rebaked navigation.</p></div>
+    <div class="ms"><span class="ver">v1.13.0 – v1.13.7 · Oct–Nov 2026</span><h3>Performance Pooling &amp; Net Sync</h3><p>Added Search &amp; Destroy, 12 Seitei iaidō kata, samurai skins, elemental finishers, and MultiMesh FX pooling — cutting benchmark frame time from 74.04 ms to 60.08 ms and draw calls from 675 to 311. v1.13.7 locked host-authoritative damage and synced PvP/co-op executions.</p></div>
+    <div class="ms"><span class="ver">v1.14 – v1.15.0 · Dec 2026</span><h3>Continued Source Evolution</h3><p>Ongoing direct source iterations through December 2026 while carrying 3D networking and performance lessons forward into SG Redline.</p></div>
+  </div>
+</div></section>
+
+<section id="downloads">
+  <div class="kicker">Access &amp; Rights</div>
+  <h2>Free to Play, Zero Monetisation</h2>
+  <p class="lead">BLOCKADE is built purely for fun — no ads, no paywalls, and no paid skins. Public Windows 64-bit and Android APK download links are being prepared for release here.</p>
+  <div class="cta">
+    <a class="btn ghost" href="mailto:maikeicheong@gmail.com?subject=BLOCKADE%20Build%20Request">Request Test Build</a>
+    <a class="btn ghost" href="../sg-redline/">Play SG Redline Now →</a>
+  </div>
+  <div class="copy-box"><strong>© 2026 Mai Kei Cheong. All rights reserved.</strong> BLOCKADE is free to play for personal enjoyment, and may not be copied, modified, or redistributed without written permission from the owner.</div>
+</section>
+
+<footer>
+  <div>© 2026 Mai Kei Cheong (EmberMak). All rights reserved.</div>
+  <div style="margin-top:10px">
+    <a href="../">Portfolio</a>
+    <a href="../sg-redline/">SG Redline</a>
+    <a href="../kage-no-chikai-3/">Kage no Chikai 3</a>
+    <a href="../kage-no-chikai-2/">Kage no Chikai 2</a>
+    <a href="../ashborn-2d/">ASHBORN</a>
+  </div>
+</footer>
+</body></html>

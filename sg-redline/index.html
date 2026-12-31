@@ -175,6 +175,16 @@ footer{border-top:1px solid var(--line);padding:44px clamp(18px,5vw,64px);backgr
 .home-controls{margin:14px 0 0;font-size:13px;line-height:1.65;color:#b6bfd4}
 .home-controls strong{color:#f5f7fc;font-weight:600}
 .play-card .coming-soon{align-self:center;margin-top:10px}
+
+.dualsense-banner{margin-top:28px;padding:24px;border-radius:18px;background:linear-gradient(135deg,rgba(255,59,31,.08),rgba(56,217,255,.06));border:1px solid rgba(255,255,255,.14);display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:center}
+.dualsense-banner .ds-badge{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:rgba(56,217,255,.12);border:1px solid rgba(56,217,255,.35);color:#7fe7ff;font:700 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.dualsense-banner h3{font-size:clamp(20px,2.4vw,26px);margin:0 0 8px}
+.dualsense-banner p{color:#b6bfd4;font-size:14px;line-height:1.65;margin:0 0 14px}
+.dualsense-fig{margin:0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.15);background:#090b12;cursor:zoom-in;transition:transform .25s,border-color .25s}
+.dualsense-fig:hover{transform:translateY(-2px);border-color:rgba(255,59,31,.55)}
+.dualsense-fig img{width:100%;height:auto;display:block}
+.dualsense-fig figcaption{padding:10px 14px;font-size:12px;color:#97a0b6;border-top:1px solid rgba(255,255,255,.08)}
+@media(max-width:860px){.dualsense-banner{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -198,7 +208,7 @@ footer{border-top:1px solid var(--line);padding:44px clamp(18px,5vw,64px);backgr
   <div class="hero-bg" aria-hidden="true"></div>
   <div class="hero-grid">
     <div>
-      <span class="eyebrow"><span class="dot"></span>Flagship Release · Cross-Platform 3D Street Racer</span>
+      <span class="eyebrow"><span class="dot"></span>Flagship Release · Cross-Platform 3D Street Racer · PS5 DualSense Ready</span>
       <h1>SG <span>REDLINE</span></h1>
       <div class="revbar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="r"></i><i class="r"></i><i class="r"></i></div>
       <p class="tagline">Bring your friends. Leave them behind.</p>
@@ -379,7 +389,7 @@ footer{border-top:1px solid var(--line);padding:44px clamp(18px,5vw,64px);backgr
     <div class="sec-head">
       <span class="kicker">How to Drive</span>
       <h2>Tilt. Drift. Nitro.</h2>
-      <p>Pick up and play in seconds on phone, keyboard, or controller. Every drift fills your nitro bar — spend it on the straights and slipstream past rivals.</p>
+      <p>Pick up and play in seconds on phone, keyboard, or PS5 DualSense controller (auto-detected on both PC and mobile). Every drift fills your twelve bars of nitro — spend it on the straights and slipstream past rivals.</p>
     </div>
     <div class="controls-grid">
       <div class="ctrl-box">
@@ -400,6 +410,24 @@ footer{border-top:1px solid var(--line);padding:44px clamp(18px,5vw,64px);backgr
           <li><span>Camera / Photo / Pause</span><span class="kbd">Top-Right HUD</span></li>
         </ul>
       </div>
+    </div>
+    <div class="dualsense-banner">
+      <div>
+        <span class="ds-badge">New Update · PC &amp; Mobile Auto-Detection</span>
+        <h3>PS5 DualSense Controller &amp; Tactile Haptics</h3>
+        <p>Connect a DualSense over USB or Bluetooth on PC or phone and SG Redline switches layouts automatically. Hold <strong>L2</strong> into a corner to throw the tail out and charge twelve bars of nitro, feather <strong>R2</strong> for throttle, and feel the engine, road surfaces, sliding tyres, kerbs, crashes, and nitro bursts in your hands.</p>
+        <ul class="key-list">
+          <li><span>Throttle / Brake &amp; Drift in Turns</span><span class="kbd">R2 / L2</span></li>
+          <li><span>Nitro Boost / Look Back</span><span class="kbd">R1 / L1</span></li>
+          <li><span>Steer (L3 Horn) / Look Round</span><span class="kbd">L-Stick · D-Pad / R-Stick</span></li>
+          <li><span>Next Camera / Hold: Back on Road</span><span class="kbd">△ / ○</span></li>
+          <li><span>Horn / Next Song / Photo / Pause</span><span class="kbd">× · □ · CREATE · OPTIONS</span></li>
+        </ul>
+      </div>
+      <figure class="dualsense-fig zoomable" data-caption="SG Redline — PS5 DualSense HOW TO DRIVE layout (auto-detected on PC &amp; phone with full haptics)">
+        <img src="ps5-controls.jpg" alt="SG Redline PS5 DualSense controller diagram showing Gas R2, Brake and Drift L2, Nitro R1, Steer L-Stick and D-Pad, Camera Triangle, Back on Road Circle, Horn Cross, Next Song Square, Photo Create, and Pause Options" loading="lazy">
+        <figcaption>Click to enlarge · Official PS5 DualSense layout (PC &amp; phone)</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -436,6 +464,8 @@ footer{border-top:1px solid var(--line);padding:44px clamp(18px,5vw,64px);backgr
     </div>
     <div class="foot-links">
       <a href="../">Kei Cheong Mai Portfolio</a>
+      <a href="../kage-no-chikai-3/">Kage no Chikai 3</a>
+      <a href="../blockade/">BLOCKADE</a>
       <a href="../kage-no-chikai-2/">Kage no Chikai 2</a>
       <a href="sg-redline-showcase.pdf" target="_blank" rel="noopener">Showcase PDF</a>
       <a href="https://www.linkedin.com/in/kei-cheong-mai-2151913a4" target="_blank" rel="noopener">LinkedIn</a>
