@@ -91,6 +91,25 @@
  </div>
 </section>
 
+<section id="ember-love" class="ember-love" aria-labelledby="ember-love-title">
+ <div class="ember-love-card reveal">
+  <div class="ember-love-copy">
+   <span class="pixel">Community</span>
+   <h2 id="ember-love-title">Show Some <span>Love</span></h2>
+   <p>Enjoyed the games? Leave a like for Ember Studios. Every like and download is counted live across all visitors.</p>
+  </div>
+  <button type="button" id="ember-like" class="ember-like" aria-pressed="false" aria-label="Like Ember Studios">
+   <span class="ember-heart" aria-hidden="true">&#9829;</span>
+   <span class="ember-like-label">Like Ember Studios</span>
+   <b data-ember-likes>0</b>
+  </button>
+  <div class="ember-dl" title="Total game downloads">
+   <b data-ember-downloads>1,000</b>
+   <span>Downloads</span>
+  </div>
+ </div>
+</section>
+
 <section id="games" class="chapter">
  <div class="chap-head reveal">
   <span class="pixel">Portfolio</span>
@@ -608,6 +627,7 @@
 <button id="snd" aria-pressed="false" title="Toggle slash sound">🔇 Sound</button>
 <div id="lightbox"><img alt=""><p></p></div>
 <script src="main.js"></script>
+<script src="ember-stats.js" data-ember-home="1" defer></script>
 <script>document.querySelectorAll(".clickbox[data-href]").forEach(function(b){function go(e){if(e.target.closest("a,button,input,select,textarea,.coming-soon"))return;var s=window.getSelection&&String(window.getSelection());if(s&&e.type==="click")return;location.href=b.getAttribute("data-href")}b.addEventListener("click",go);b.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target===b){e.preventDefault();location.href=b.getAttribute("data-href")}})})</script>
 <script>
 (function(){
